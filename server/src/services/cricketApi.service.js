@@ -1,4 +1,8 @@
 import axios from 'axios';
+import { paginateApiResults } from '../utils/paginateApiResults.js';
+
+const MATCHES_PAGE_LIMIT = 5;
+const MATCHES_PAGE_SIZE = 25;
 
 function getMockMatches() {
   const now = Date.now();
@@ -92,6 +96,56 @@ function getMockMatches() {
       dateTimeGMT: new Date(now + 40 * 60 * 60 * 1000).toISOString(),
       teams: ['New Zealand', 'West Indies'],
       teamInfo: [{ name: 'New Zealand', shortname: 'NZ' }, { name: 'West Indies', shortname: 'WI' }]
+    },
+    {
+      id: 'mock-ind-nz-t20-1',
+      name: 'India vs New Zealand, 1st T20I',
+      matchType: 't20',
+      status: 'India won by 4 wkts',
+      venue: 'Eden Park, Auckland',
+      dateTimeGMT: new Date(now - 48 * 60 * 60 * 1000).toISOString(),
+      teams: ['India', 'New Zealand'],
+      teamInfo: [{ name: 'India', shortname: 'IND' }, { name: 'New Zealand', shortname: 'NZ' }]
+    },
+    {
+      id: 'mock-ind-nz-t20-2',
+      name: 'New Zealand vs India, 2nd T20I',
+      matchType: 't20',
+      status: 'India won by 4 wkts',
+      venue: 'Seddon Park, Hamilton',
+      dateTimeGMT: new Date(now - 24 * 60 * 60 * 1000).toISOString(),
+      teams: ['New Zealand', 'India'],
+      teamInfo: [{ name: 'New Zealand', shortname: 'NZ' }, { name: 'India', shortname: 'IND' }]
+    },
+    {
+      id: 'mock-ind-nz-t20-3',
+      name: 'New Zealand vs India, 3rd T20I',
+      matchType: 't20',
+      status: 'Match not started',
+      venue: 'Sky Stadium, Wellington',
+      dateTimeGMT: new Date(now + 18 * 60 * 60 * 1000).toISOString(),
+      teams: ['New Zealand', 'India'],
+      teamInfo: [{ name: 'New Zealand', shortname: 'NZ' }, { name: 'India', shortname: 'IND' }]
+    },
+    {
+      id: 'mock-ind-nz-t20-4',
+      name: 'New Zealand vs India, 4th T20I',
+      matchType: 't20',
+      status: 'Match not started',
+      venue: 'Hagley Oval, Christchurch',
+      dateTimeGMT: new Date(now + 66 * 60 * 60 * 1000).toISOString(),
+      teams: ['New Zealand', 'India'],
+      teamInfo: [{ name: 'New Zealand', shortname: 'NZ' }, { name: 'India', shortname: 'IND' }]
+    },
+    {
+      id: 'mock-ind-nz-t20-5',
+      name: 'New Zealand vs India, 5th T20I',
+      matchType: 't20',
+      status: 'Match not started',
+      venue: 'Bay Oval, Mount Maunganui',
+      dateTimeGMT: new Date(now + 114 * 60 * 60 * 1000).toISOString(),
+      teams: ['New Zealand', 'India'],
+      teamInfo: [{ name: 'New Zealand', shortname: 'NZ' }, { name: 'India', shortname: 'IND' }]
     }
   ];
 }
@@ -158,6 +212,22 @@ async function safeApiCall(endpoint, params = {}, ttlMs = 5 * 60 * 1000) {
 
 // Map team/franchise aliases to league/tournament search terms
 const LEAGUE_TEAM_MAP = {
+  india: ['India', 'IND', 'India tour of New Zealand'],
+  ind: ['India', 'IND', 'India tour of New Zealand'],
+  'new zealand': ['New Zealand', 'NZ', 'Black Caps', 'India tour of New Zealand', 'India'],
+  newzealand: ['New Zealand', 'NZ', 'India tour of New Zealand', 'India'],
+  nz: ['New Zealand', 'NZ', 'India tour of New Zealand', 'India'],
+  australia: ['Australia', 'AUS'],
+  aus: ['Australia', 'AUS'],
+  england: ['England', 'ENG'],
+  eng: ['England', 'ENG'],
+  pakistan: ['Pakistan', 'PAK'],
+  pak: ['Pakistan', 'PAK'],
+  'south africa': ['South Africa', 'SA'],
+  sa: ['South Africa', 'SA'],
+  t20: ['T20', 'T20I', 'India tour of New Zealand', 'IPL'],
+  t20i: ['T20', 'T20I', 'India tour of New Zealand'],
+  ipl: ['IPL', 'Indian Premier League'],
   csk: ['IPL', 'Indian Premier League'],
   'chennai super kings': ['IPL', 'Indian Premier League'],
   chennai: ['IPL', 'Indian Premier League'],
@@ -197,6 +267,64 @@ const LEAGUE_TEAM_MAP = {
   sa20: ['SA20'],
   mlc: ['Major League Cricket'],
   hundred: ['The Hundred']
+};
+
+const TEAM_QUERY_ALIASES = {
+  india: ['india'],
+  ind: ['india'],
+  australia: ['australia'],
+  aus: ['australia'],
+  england: ['england'],
+  eng: ['england'],
+  pakistan: ['pakistan'],
+  pak: ['pakistan'],
+  'south africa': ['south africa'],
+  sa: ['south africa'],
+  'new zealand': ['new zealand'],
+  newzealand: ['new zealand'],
+  nz: ['new zealand'],
+  'west indies': ['west indies'],
+  wi: ['west indies'],
+  'sri lanka': ['sri lanka'],
+  sl: ['sri lanka'],
+  bangladesh: ['bangladesh'],
+  ban: ['bangladesh'],
+  afghanistan: ['afghanistan'],
+  afg: ['afghanistan'],
+  csk: ['chennai super kings'],
+  chennai: ['chennai super kings'],
+  'chennai super kings': ['chennai super kings'],
+  mi: ['mumbai indians'],
+  mumbai: ['mumbai indians'],
+  'mumbai indians': ['mumbai indians'],
+  rcb: ['royal challengers bengaluru', 'royal challengers bangalore'],
+  bengaluru: ['royal challengers bengaluru', 'royal challengers bangalore'],
+  bangalore: ['royal challengers bengaluru', 'royal challengers bangalore'],
+  'royal challengers bengaluru': ['royal challengers bengaluru', 'royal challengers bangalore'],
+  'royal challengers bangalore': ['royal challengers bengaluru', 'royal challengers bangalore'],
+  kkr: ['kolkata knight riders'],
+  kolkata: ['kolkata knight riders'],
+  'kolkata knight riders': ['kolkata knight riders'],
+  dc: ['delhi capitals'],
+  delhi: ['delhi capitals'],
+  'delhi capitals': ['delhi capitals'],
+  rr: ['rajasthan royals'],
+  rajasthan: ['rajasthan royals'],
+  'rajasthan royals': ['rajasthan royals'],
+  srh: ['sunrisers hyderabad'],
+  sunrisers: ['sunrisers hyderabad'],
+  hyderabad: ['sunrisers hyderabad'],
+  'sunrisers hyderabad': ['sunrisers hyderabad'],
+  gt: ['gujarat titans'],
+  gujarat: ['gujarat titans'],
+  'gujarat titans': ['gujarat titans'],
+  lsg: ['lucknow super giants'],
+  lucknow: ['lucknow super giants'],
+  'lucknow super giants': ['lucknow super giants'],
+  pbks: ['punjab kings', 'kings xi punjab'],
+  punjab: ['punjab kings', 'kings xi punjab'],
+  'punjab kings': ['punjab kings', 'kings xi punjab'],
+  'kings xi punjab': ['punjab kings', 'kings xi punjab']
 };
 
 export function normalizeMatch(raw) {
@@ -240,22 +368,30 @@ function isCompleted(match) {
   );
 }
 
-function matchMatchesQuery(match, query) {
+export function matchMatchesQuery(match, query) {
   const q = query.trim().toLowerCase();
   if (!q) return true;
 
   const teamNames = (match.teams || []).map((t) => (typeof t === 'string' ? t : t.name || '')).filter(Boolean);
   const teamShortNames = (match.teams || []).map((t) => (typeof t === 'string' ? '' : t.shortName || '')).filter(Boolean);
 
-  // Exact or word boundary match for short acronyms like MI, CSK, RCB, IND, AUS
-  if (q.length <= 3) {
-    const isShortMatch = teamShortNames.some((sn) => sn.toLowerCase() === q);
-    if (isShortMatch) return true;
+  const teamAliases = TEAM_QUERY_ALIASES[q];
+  if (teamAliases) {
+    return teamShortNames.some((shortName) => shortName.toLowerCase() === q) ||
+      teamNames.some((name) => teamAliases.some((alias) =>
+        new RegExp(`\\b${escapeRegExp(alias)}\\b`, 'i').test(name)
+      ));
+  }
 
+  if (['t20', 't20i', 'odi', 'test'].includes(q)) {
+    const matchType = (match.matchType || '').toLowerCase();
+    return matchType === q || (q === 't20' && matchType === 't20i');
+  }
+
+  if (q.length <= 3) {
     const regex = new RegExp(`\\b${escapeRegExp(q)}\\b`, 'i');
-    if (regex.test(match.name || '') || teamNames.some((name) => regex.test(name))) {
-      return true;
-    }
+    if (teamShortNames.some((shortName) => shortName.toLowerCase() === q)) return true;
+    if (teamNames.some((name) => regex.test(name))) return true;
   }
 
   // General text search
@@ -280,16 +416,129 @@ function matchMatchesQuery(match, query) {
   return aliases.some((alias) => searchable.includes(alias.toLowerCase()));
 }
 
-export async function fetchCurrentMatches() {
-  const currentRes = await safeApiCall('/currentMatches', { offset: 0 }, 3 * 60 * 1000);
-  const rawList = currentRes?.data || [];
+export function getMockFallbackMatches(query, allowMockFallback) {
+  if (!allowMockFallback) return [];
+  const mockMatches = getMockMatches().map(normalizeMatch);
+  return query ? mockMatches.filter((match) => matchMatchesQuery(match, query)) : mockMatches;
+}
 
-  const normalized = rawList.map(normalizeMatch).filter(isValidMatch);
-  if (!normalized.length) {
-    return getMockMatches().map(normalizeMatch);
+function parseSeriesDate(dateStr, fallbackYear) {
+  if (!dateStr) return null;
+  const str = dateStr.trim();
+  if (/\b20\d{2}\b/.test(str)) {
+    const d = new Date(str);
+    return Number.isNaN(d.getTime()) ? null : d;
+  }
+  const year = fallbackYear || new Date().getFullYear();
+  const d = new Date(`${str} ${year}`);
+  return Number.isNaN(d.getTime()) ? null : d;
+}
+
+function getSeriesDates(s) {
+  const yearMatch = (s.name && s.name.match(/\b(20\d{2})\b/)) || (s.startDate && s.startDate.match(/\b(20\d{2})\b/));
+  const year = yearMatch ? yearMatch[1] : new Date().getFullYear();
+  const start = parseSeriesDate(s.startDate, year) || new Date('1970');
+  const end = parseSeriesDate(s.endDate, year) || new Date(start.getTime() + 35 * 86400000);
+  return { start, end };
+}
+
+function rankAndFilterSeries(seriesList, query = '') {
+  const now = Date.now();
+  const q = (query || '').toLowerCase().trim();
+
+  // Deduplicate and filter out series with no matches
+  const seriesMap = new Map();
+  for (const s of seriesList) {
+    if (s && s.matches > 0 && !seriesMap.has(s.id)) {
+      seriesMap.set(s.id, s);
+    }
   }
 
-  return normalized;
+  return [...seriesMap.values()].sort((a, b) => {
+    // 1. Direct name match bonus
+    const aNameMatch = q && a.name.toLowerCase().includes(q) ? 1 : 0;
+    const bNameMatch = q && b.name.toLowerCase().includes(q) ? 1 : 0;
+    if (aNameMatch !== bNameMatch) return bNameMatch - aNameMatch;
+
+    const { start: startA, end: endA } = getSeriesDates(a);
+    const { start: startB, end: endB } = getSeriesDates(b);
+
+    // Is active/ongoing?
+    const isOngoingA = startA.getTime() <= now && endA.getTime() >= (now - 3 * 86400000);
+    const isOngoingB = startB.getTime() <= now && endB.getTime() >= (now - 3 * 86400000);
+    if (isOngoingA && !isOngoingB) return -1;
+    if (!isOngoingA && isOngoingB) return 1;
+
+    // Both ongoing: most recently started first
+    if (isOngoingA && isOngoingB) {
+      return startB.getTime() - startA.getTime();
+    }
+
+    // Both upcoming (future): soonest start first!
+    const isUpcomingA = startA.getTime() > now;
+    const isUpcomingB = startB.getTime() > now;
+    if (isUpcomingA && !isUpcomingB) return -1;
+    if (!isUpcomingA && isUpcomingB) return 1;
+    if (isUpcomingA && isUpcomingB) {
+      return startA.getTime() - startB.getTime();
+    }
+
+    // Both past: most recently ended first
+    return endB.getTime() - endA.getTime();
+  });
+}
+
+async function fetchActiveFeaturedSeriesMatches() {
+  const cacheKey = 'active_featured_series_matches_v2';
+  const cached = getFromCache(cacheKey);
+  if (cached) return cached;
+
+  if (!hasApiKey()) return [];
+
+  const candidateKeywords = ['India', 'New Zealand', 'Australia', 'England', 'IPL'];
+  const seriesList = [];
+
+  for (const kw of candidateKeywords) {
+    const res = await safeApiCall('/series', { offset: 0, search: kw }, 15 * 60 * 1000);
+    if (res?.data?.length) {
+      seriesList.push(...res.data);
+    }
+  }
+
+  const ranked = rankAndFilterSeries(seriesList).slice(0, 5);
+  const matches = [];
+
+  for (const s of ranked) {
+    const sInfo = await safeApiCall('/series_info', { id: s.id }, 15 * 60 * 1000);
+    const mList = sInfo?.data?.matchList || [];
+    for (const m of mList) {
+      const normalized = normalizeMatch(m);
+      if (isValidMatch(normalized)) {
+        matches.push(normalized);
+      }
+    }
+  }
+
+  if (matches.length) {
+    setToCache(cacheKey, matches, 10 * 60 * 1000);
+  }
+  return matches;
+}
+
+export async function fetchCurrentMatches() {
+  const rawList = await paginateApiResults(
+    (offset) => safeApiCall('/currentMatches', { offset }, 3 * 60 * 1000),
+    { maxPages: 2, pageSize: MATCHES_PAGE_SIZE }
+  );
+  return rawList.map(normalizeMatch).filter(isValidMatch);
+}
+
+async function fetchAllMatchPages() {
+  const rawList = await paginateApiResults(
+    (offset) => safeApiCall('/matches', { offset }, 5 * 60 * 1000),
+    { maxPages: MATCHES_PAGE_LIMIT, pageSize: MATCHES_PAGE_SIZE }
+  );
+  return rawList.map(normalizeMatch).filter(isValidMatch);
 }
 
 async function fetchMatchesForQuery(query) {
@@ -303,8 +552,11 @@ async function fetchMatchesForQuery(query) {
     }
   }
 
-  // 1. Check current matches (live/recent)
-  const currentMatches = await fetchCurrentMatches();
+  // The all-matches feed includes fixtures not present in the current-matches feed.
+  const [currentMatches, allMatchPages] = await Promise.all([
+    fetchCurrentMatches(),
+    fetchAllMatchPages()
+  ]);
 
   // 2. Search series matching query and aliases
   const seriesCandidates = [];
@@ -314,22 +566,8 @@ async function fetchMatchesForQuery(query) {
     seriesCandidates.push(...list);
   }
 
-  // Deduplicate and filter series with matches > 0
-  const seriesMap = new Map();
-  for (const s of seriesCandidates) {
-    if (s.matches > 0 && !seriesMap.has(s.id)) {
-      seriesMap.set(s.id, s);
-    }
-  }
-
-  // Prioritize active & upcoming series (sort by startDate descending)
-  const sortedSeries = [...seriesMap.values()]
-    .sort((a, b) => {
-      const timeA = new Date(a.startDate || '1970').getTime();
-      const timeB = new Date(b.startDate || '1970').getTime();
-      return timeB - timeA;
-    })
-    .slice(0, 3); // Take top 3 relevant series to conserve quota
+  // Rank and prioritize series (ongoing first, soonest upcoming next!)
+  const sortedSeries = rankAndFilterSeries(seriesCandidates, query).slice(0, 6);
 
   // 3. Fetch series_info for each candidate series
   const seriesMatches = [];
@@ -340,7 +578,7 @@ async function fetchMatchesForQuery(query) {
   }
 
   // 4. Merge and deduplicate by apiMatchId
-  const allMatches = [...currentMatches, ...seriesMatches];
+  const allMatches = [...currentMatches, ...allMatchPages, ...seriesMatches];
   const uniqueMatches = new Map();
   for (const match of allMatches) {
     if (match.apiMatchId && !uniqueMatches.has(match.apiMatchId) && isValidMatch(match)) {
@@ -356,11 +594,51 @@ async function fetchMatchesForQuery(query) {
 export async function searchCurrentAndUpcomingMatches(searchText) {
   const query = (searchText || '').trim().toLowerCase();
 
-  // If query is empty, return current matches or mock matches
+  // If query is empty, return current matches PLUS prominent active series matches (like India vs New Zealand!)
   if (!query) {
-    const current = await fetchCurrentMatches();
-    if (current.length) return current;
-    return getMockMatches().map(normalizeMatch);
+    const cacheKey = 'default_active_matches_v2';
+    const cachedResults = getFromCache(cacheKey);
+    if (cachedResults) {
+      return cachedResults;
+    }
+
+    const [currentMatches, allMatchPages, featuredSeriesMatches] = await Promise.all([
+      fetchCurrentMatches(),
+      fetchAllMatchPages(),
+      fetchActiveFeaturedSeriesMatches()
+    ]);
+
+    const uniqueMap = new Map();
+    for (const m of featuredSeriesMatches) {
+      if (m.apiMatchId && !uniqueMap.has(m.apiMatchId) && isValidMatch(m)) {
+        uniqueMap.set(m.apiMatchId, m);
+      }
+    }
+    for (const m of [...currentMatches, ...allMatchPages]) {
+      if (m.apiMatchId && !uniqueMap.has(m.apiMatchId) && isValidMatch(m)) {
+        uniqueMap.set(m.apiMatchId, m);
+      }
+    }
+
+    let allMatches = [...uniqueMap.values()];
+    if (!allMatches.length) {
+      allMatches = getMockFallbackMatches('', !hasApiKey());
+    }
+
+    // Sort: live & upcoming matches first (soonest first), then completed matches
+    allMatches.sort((a, b) => {
+      const aCompleted = isCompleted(a);
+      const bCompleted = isCompleted(b);
+      if (!aCompleted && bCompleted) return -1;
+      if (aCompleted && !bCompleted) return 1;
+
+      const timeA = new Date(a.dateTimeGMT).getTime() || 0;
+      const timeB = new Date(b.dateTimeGMT).getTime() || 0;
+      return timeA - timeB;
+    });
+
+    setToCache(cacheKey, allMatches, 3 * 60 * 1000);
+    return allMatches;
   }
 
   const cacheKey = `search:${query}`;
@@ -380,10 +658,9 @@ export async function searchCurrentAndUpcomingMatches(searchText) {
   }
 
   // If external API has no results, quota is exhausted, or error occurred:
-  // Fall back to matching mock matches so the game is always fully playable!
+  // Use mock fixtures only when no provider key is configured.
   if (!matches.length) {
-    const mockNormalized = getMockMatches().map(normalizeMatch);
-    matches = mockNormalized.filter((m) => matchMatchesQuery(m, query));
+    matches = getMockFallbackMatches(query, !hasApiKey());
   }
 
   // Sort matches: upcoming & live matches first (soonest first), then completed matches
