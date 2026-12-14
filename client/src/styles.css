@@ -2758,3 +2758,395 @@ input:focus {
   }
 }
 
+.theme-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.theme-toggle-copy {
+  display: grid;
+  gap: 3px;
+}
+
+.theme-toggle-copy strong {
+  color: #17201b;
+  font-size: 0.9rem;
+}
+
+.theme-toggle-copy small {
+  color: #617066;
+  font-size: 0.78rem;
+}
+
+.theme-switch {
+  position: relative;
+  flex: 0 0 auto;
+  width: 78px;
+  height: 42px;
+  overflow: hidden;
+  border: 0;
+  border-radius: 999px;
+  isolation: isolate;
+  box-shadow: inset 0 2px 5px rgba(8, 41, 33, 0.24);
+}
+
+.theme-switch.light {
+  background: linear-gradient(145deg, #40d8d1, #18b9ad 54%, #168e69);
+}
+
+.theme-switch.dark {
+  background:
+    radial-gradient(circle at 23% 30%, rgba(255, 255, 255, 0.42) 1px, transparent 2px),
+    radial-gradient(circle at 42% 68%, rgba(255, 255, 255, 0.3) 1px, transparent 2px),
+    radial-gradient(circle at 63% 25%, rgba(255, 255, 255, 0.35) 1px, transparent 2px),
+    linear-gradient(145deg, #5725b2, #32117e 58%, #24105f);
+}
+
+.theme-switch::before {
+  position: absolute;
+  z-index: -1;
+  right: -5px;
+  bottom: -16px;
+  left: 18px;
+  height: 30px;
+  border-radius: 50% 50% 0 0;
+  content: "";
+}
+
+.theme-switch.light::before {
+  background: linear-gradient(135deg, #168e69, #24b76f);
+  transform: rotate(-8deg);
+}
+
+.theme-switch.dark::before {
+  right: 16px;
+  left: -8px;
+  background: linear-gradient(135deg, #073e40, #075657);
+  transform: rotate(8deg);
+}
+
+.theme-switch-sun,
+.theme-switch-moon {
+  position: absolute;
+  z-index: 1;
+  top: 10px;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+}
+
+.theme-switch-sun {
+  right: 15px;
+  background: #f5ec52;
+  box-shadow: 0 0 9px rgba(245, 236, 82, 0.56);
+}
+
+.theme-switch-moon {
+  left: 14px;
+  background: #e8e8f4;
+  mask: radial-gradient(circle at 74% 23%, transparent 42%, #000 45%);
+}
+
+.theme-switch-handle {
+  position: absolute;
+  z-index: 2;
+  top: 4px;
+  left: 4px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #ffffff, #e8eeed);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.24);
+  transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.theme-switch.dark .theme-switch-handle {
+  transform: translateX(36px);
+}
+
+.theme-switch:focus-visible {
+  outline: 3px solid #35c9ba;
+  outline-offset: 3px;
+}
+
+.auth-theme-setting {
+  padding-bottom: 16px;
+  border-bottom: 1px solid #e1e7de;
+}
+
+.profile-appearance-panel {
+  align-self: flex-end;
+  width: min(100%, 340px);
+  padding: 14px 18px;
+  border: 1px solid #edf0ea;
+  border-radius: 14px;
+  background: #ffffff;
+  box-shadow: 0 5px 16px rgba(0, 0, 0, 0.035);
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  color: #e5eee8;
+  background: #0a1713;
+}
+
+html[data-theme="dark"] body {
+  color: #e5eee8;
+  background:
+    radial-gradient(ellipse at 80% 10%, rgba(21, 107, 80, 0.16), transparent 45%),
+    radial-gradient(ellipse at 20% 90%, rgba(70, 38, 104, 0.12), transparent 45%),
+    #0a1713;
+}
+
+html[data-theme="dark"] .app-shell {
+  color: #e5eee8;
+}
+
+html[data-theme="dark"] .app-shell :is(
+  .auth-card,
+  .panel,
+  .contest-card,
+  .contest-editor,
+  .match-picker,
+  .match-tile,
+  .no-matches-box,
+  .team-pill,
+  .lock-preview,
+  .avatar-modal-sheet,
+  .avatar-option-card,
+  .stat-card,
+  .podium-score-pill,
+  .the-board-panel,
+  .board-row-card,
+  .row,
+  .table-row,
+  .profile-hero-card,
+  .score-stat-item,
+  .profile-edit-section,
+  .password-accordion-box,
+  .avatar-showcase-section,
+  .quick-avatar-tile,
+  .request-card,
+  .empty-requests-box,
+  .request-changes-summary,
+  .change-item,
+  .profile-appearance-panel,
+  .modal-header,
+  .modal-footer,
+  .icon-button,
+  .user-profile-chip
+) {
+  border-color: #294239;
+  background: #12251e;
+  color: #e5eee8;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+}
+
+html[data-theme="dark"] .app-shell :is(
+  .segmented,
+  .board-list,
+  .avatar-grid-scroller,
+  .matchup-vs-tag,
+  .editor-matchup-banner,
+  .team-matchup-row,
+  .mobile-bottom-nav,
+  .nav-tab-btn,
+  .secondary-button,
+  .cancel-request-btn,
+  .read-only-tag,
+  .role-pill,
+  .quick-avatar-tile:hover,
+  .score-stat-item
+) {
+  border-color: #294239;
+  background-color: #193329;
+  color: #dce9e1;
+}
+
+html[data-theme="dark"] .app-shell :is(
+  h1,
+  h2,
+  h3,
+  h4,
+  .brand-text,
+  .profile-user-name,
+  .sub-stat-value,
+  .detail-value,
+  .match-title,
+  .matchup-team-title,
+  .player-display-name,
+  .chip-name,
+  .option-name,
+  .tile-name,
+  .accordion-label,
+  .podium-player-name,
+  .section-header h2,
+  .showcase-header h3,
+  .request-current-name,
+  .request-email,
+  .points-number,
+  .leaderboard-page-container h1,
+  .empty-state h1,
+  .theme-toggle-copy strong
+) {
+  color: #e5eee8;
+}
+
+html[data-theme="dark"] .app-shell :is(
+  .auth-copy p,
+  .editor-heading p,
+  .section-header p,
+  .field-hint,
+  .profile-email-line,
+  .detail-label,
+  .sub-stat-label,
+  .stat-label,
+  .option-title,
+  .modal-title-wrap p,
+  .footer-tip,
+  .search-meta-text,
+  .match-subtext,
+  .match-meta,
+  .points-unit,
+  .player-meta-info,
+  .request-time-row,
+  .theme-toggle-copy small,
+  .loader,
+  .empty-state
+) {
+  color: #a7b9ae;
+}
+
+html[data-theme="dark"] .app-shell :is(label, .form-group label) {
+  color: #dce9e1;
+}
+
+html[data-theme="dark"] .app-shell .segmented button {
+  color: #b4c6ba;
+}
+
+html[data-theme="dark"] .app-shell .nav-tabs-desktop {
+  border-color: #294239;
+  background: #12251e;
+}
+
+html[data-theme="dark"] .app-shell .nav-tab-btn:hover {
+  background: #244536;
+  color: #e5eee8;
+}
+
+html[data-theme="dark"] .app-shell .jump-to-me-btn {
+  border-color: #365247;
+  background: #193329;
+  color: #77d9a8;
+}
+
+html[data-theme="dark"] .app-shell .jump-to-me-btn:hover {
+  border-color: #52b788;
+  background: #244536;
+  color: #b7f7d0;
+}
+
+html[data-theme="dark"] .app-shell .contest-card :is(span, small, .muted) {
+  color: #a7b9ae;
+}
+
+html[data-theme="dark"] .app-shell .contest-card strong {
+  color: #e5eee8;
+}
+
+html[data-theme="dark"] .app-shell .team-avatar-container {
+  border-color: transparent !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+html[data-theme="dark"] .app-shell :is(.team-actions button, .team-pick-button) {
+  border-color: #365247;
+  background: #193329;
+  color: #e5eee8;
+}
+
+html[data-theme="dark"] .app-shell :is(.team-actions button:hover:not(:disabled), .team-pick-button:hover:not(:disabled)) {
+  border-color: #4a8068;
+  background: #244536;
+}
+
+html[data-theme="dark"] .app-shell :is(.team-actions .selected-team, .team-pick-button.selected-team) {
+  border-color: #52b788;
+  background: #1c4935;
+  color: #d7ffe8;
+  box-shadow: 0 0 0 2px #52b788, 0 4px 12px rgba(16, 63, 52, 0.3);
+}
+
+html[data-theme="dark"] .app-shell .board-row-card.is-current-user {
+  border-color: #36a875;
+  background: linear-gradient(135deg, #173629, #12251e);
+  box-shadow: 0 0 0 1px #36a875, 0 6px 18px rgba(16, 63, 52, 0.28);
+}
+
+html[data-theme="dark"] .app-shell .flash-row {
+  animation: flashHighlightDark 1.5s ease;
+}
+
+@keyframes flashHighlightDark {
+  0%, 100% { background: #173629; }
+  50% { background: #24543b; transform: scale(1.02); }
+}
+
+html[data-theme="dark"] .app-shell :is(input, textarea, select) {
+  border-color: #365247;
+  background: #0d1d17;
+  color: #e5eee8;
+}
+
+html[data-theme="dark"] .app-shell :is(input, textarea, select)::placeholder {
+  color: #80968a;
+}
+
+html[data-theme="dark"] .app-shell .disabled-input {
+  background: #1b3027 !important;
+  color: #93a69a !important;
+}
+
+html[data-theme="dark"] .app-shell :is(.segmented .active, .secondary-button:hover:not(:disabled)) {
+  border-color: #416454;
+  background: #244536;
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .app-shell :is(.board-search-box, .board-search-box input) {
+  border-color: #365247;
+  background: #0d1d17;
+  color: #e5eee8;
+}
+
+html[data-theme="dark"] .app-shell .mobile-bottom-nav {
+  background: rgba(18, 37, 30, 0.96);
+}
+
+html[data-theme="dark"] .app-shell :is(.nav-tab-btn.active, .mobile-nav-item.active) {
+  color: #77d9a8;
+}
+
+html[data-theme="dark"] .app-shell :is(.hero-panel, .leaderboard-hero-banner) {
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .app-shell :is(.hero-panel, .leaderboard-hero-banner) :is(h1, h2, h3, p) {
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .app-shell .auth-theme-setting {
+  border-color: #294239;
+}
+
+@media (max-width: 850px) {
+  .profile-appearance-panel {
+    align-self: stretch;
+    width: 100%;
+  }
+}
+
