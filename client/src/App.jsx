@@ -736,7 +736,7 @@ function AdminDashboard({ onOpenProfileRequests, profileRequestsCount = 0 }) {
                   <strong className="match-title">{match.name}</strong>
 
                   <div className="team-names-row">
-                    <TeamMatchup teams={match.teams} size={34} />
+                    <TeamMatchup teams={match.teams} size={44} />
                   </div>
 
                   <div className="match-meta">
@@ -762,7 +762,7 @@ function AdminDashboard({ onOpenProfileRequests, profileRequestsCount = 0 }) {
           <div className="contest-editor">
             <div className="editor-heading">
               <div className="editor-matchup-banner">
-                <TeamMatchup teams={selected.teams} size={46} />
+                <TeamMatchup teams={selected.teams} size={52} />
               </div>
               <h3>Publish Contest for: {selected.name}</h3>
               <p>Configure points and lock time before players place their bets.</p>
@@ -915,7 +915,7 @@ function ContestCard({ contest, prediction, onPredict }) {
           <span className="format-badge">{contest.matchType?.toUpperCase() || 'CRICKET'}</span>
           <span className={`status-pill ${contest.status}`}>{contest.status}</span>
         </div>
-        <TeamMatchup teams={contest.teams} size={34} />
+        <TeamMatchup teams={contest.teams} size={44} />
         <strong>{contest.name}</strong>
         <span><MapPin size={12} /> {contest.venue || 'Venue TBA'} | {formatDate(contest.dateTimeGMT)}</span>
         <small className="lock-time-text">
@@ -964,7 +964,7 @@ function ContestTable({ contests, onSync, syncingId }) {
       {contests.map((contest) => (
         <div className="table-row" key={contest._id}>
           <div className="table-matchup-cell">
-            <TeamMatchup teams={contest.teams} size={30} />
+            <TeamMatchup teams={contest.teams} size={40} />
             <small className="match-subtext">{formatDate(contest.dateTimeGMT)}</small>
             {contest.resultText && <small className="result-subtext">{contest.resultText}</small>}
           </div>

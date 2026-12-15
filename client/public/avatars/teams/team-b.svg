@@ -1,17 +1,18 @@
 <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <linearGradient id="gradTeamB" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#DC2626" />
-      <stop offset="100%" stop-color="#991B1B" />
+    <linearGradient id="teamBShield" x1="14" y1="8" x2="86" y2="94" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#C4474C"/>
+      <stop offset="1" stop-color="#5B1828"/>
     </linearGradient>
-    <filter id="shadowB" x="-10%" y="-10%" width="120%" height="120%">
-      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-opacity="0.25"/>
-    </filter>
+    <linearGradient id="teamBGold" x1="24" y1="16" x2="77" y2="82" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFE7A3"/>
+      <stop offset="1" stop-color="#D19A36"/>
+    </linearGradient>
   </defs>
-  <circle cx="50" cy="50" r="46" fill="url(#gradTeamB)" stroke="#FCA5A5" stroke-width="4" filter="url(#shadowB)"/>
-  <circle cx="50" cy="50" r="39" stroke="rgba(255,255,255,0.2)" stroke-width="2" stroke-dasharray="4 3"/>
-  <!-- Stylized Letter B -->
-  <path d="M36 24H52C58 24 62 27 62 33C62 37 59 40 55 42C60 44 64 48 64 54C64 61 58 66 51 66H36V24ZM45 33V41H51C53 41 55 39 55 37C55 35 53 33 51 33H45ZM45 49V58H52C54 58 56 56 56 53.5C56 51 54 49 52 49H45Z" fill="#FFFFFF"/>
-  <!-- Accent Cricket Ball Dot -->
-  <circle cx="50" cy="74" r="3.5" fill="#F59E0B" stroke="#FFFFFF" stroke-width="1"/>
+  <path d="M50 4 88 17v29c0 23-14 40-38 50C26 86 12 69 12 46V17L50 4Z" fill="url(#teamBShield)" stroke="url(#teamBGold)" stroke-width="3"/>
+  <path d="M50 12 80 22v24c0 18-11 32-30 41-19-9-30-23-30-41V22l30-10Z" stroke="#FFF" stroke-opacity=".35" stroke-width="1.5"/>
+  <path d="M35 25h17c10 0 16 5 16 14 0 5-2 9-7 11 6 2 9 7 9 13 0 10-7 15-18 15H35V25Zm10 9v12h7c4 0 6-2 6-6s-2-6-6-6h-7Zm0 20v15h8c5 0 7-2 7-7 0-5-2-8-7-8h-8Z" fill="#FFF9E9"/>
+  <path d="M38 61h24" stroke="url(#teamBGold)" stroke-width="2"/>
+  <circle cx="50" cy="78" r="4" fill="url(#teamBGold)"/>
+  <path d="M48.5 75.5c2 1.5 2 3.5 0 5" stroke="#6B4A19" stroke-width="1" stroke-linecap="round"/>
 </svg>

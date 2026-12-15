@@ -1,9 +1,17 @@
 <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <circle cx="50" cy="50" r="48" fill="#17201B" stroke="#15803D" stroke-width="4"/>
-  <path d="M30 30H70V55C70 67 55 77 50 80C45 77 30 67 30 55V30Z" fill="#22332A" stroke="#D1AB3E" stroke-width="3"/>
-  <line x1="35" y1="65" x2="65" y2="35" stroke="#D1AB3E" stroke-width="5" stroke-linecap="round"/>
-  <line x1="65" y1="65" x2="35" y2="35" stroke="#D1AB3E" stroke-width="5" stroke-linecap="round"/>
-  <circle cx="50" cy="50" r="11" fill="#DC2626" stroke="#FFFFFF" stroke-width="2"/>
-  <path d="M45 43C49 47 49 53 45 57" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
-  <text x="50" y="94" text-anchor="middle" fill="#D1AB3E" font-family="Arial, sans-serif" font-weight="900" font-size="12" letter-spacing="1">CRICKET</text>
+  <defs>
+    <linearGradient id="defaultShield" x1="14" y1="8" x2="88" y2="94" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#285B48"/>
+      <stop offset="1" stop-color="#102B23"/>
+    </linearGradient>
+    <linearGradient id="defaultGold" x1="25" y1="20" x2="75" y2="80" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F5D98B"/>
+      <stop offset="1" stop-color="#C2933E"/>
+    </linearGradient>
+  </defs>
+  <path d="M50 4 88 17v29c0 23-14 40-38 50C26 86 12 69 12 46V17L50 4Z" fill="url(#defaultShield)" stroke="url(#defaultGold)" stroke-width="3"/>
+  <path d="M50 12 80 22v24c0 18-11 32-30 41-19-9-30-23-30-41V22l30-10Z" stroke="#E8F0E9" stroke-opacity=".28" stroke-width="1.5"/>
+  <path d="m50 25 2.7 5.5 6 .9-4.4 4.3 1 6-5.3-2.8-5.3 2.8 1-6-4.4-4.3 6-.9L50 25Z" fill="url(#defaultGold)"/>
+  <path d="M36 73h28" stroke="url(#defaultGold)" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="50" cy="81" r="3" fill="url(#defaultGold)"/>
 </svg>

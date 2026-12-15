@@ -10,7 +10,7 @@ export const TEAMS_REGISTRY = {
     key: 'csk',
     name: 'Chennai Super Kings',
     shortName: 'CSK',
-    aliases: ['chennai super kings', 'csk', 'chennai', 'super kings'],
+    aliases: ['chennai super kings', 'csk'],
     primaryColor: '#FDB913',
     secondaryColor: '#005FA2',
     avatar: '/avatars/teams/csk.svg'
@@ -19,7 +19,7 @@ export const TEAMS_REGISTRY = {
     key: 'mi',
     name: 'Mumbai Indians',
     shortName: 'MI',
-    aliases: ['mumbai indians', 'mi', 'mumbai'],
+    aliases: ['mumbai indians', 'mi'],
     primaryColor: '#004BA0',
     secondaryColor: '#D1AB3E',
     avatar: '/avatars/teams/mi.svg'
@@ -28,7 +28,7 @@ export const TEAMS_REGISTRY = {
     key: 'rcb',
     name: 'Royal Challengers Bengaluru',
     shortName: 'RCB',
-    aliases: ['royal challengers bengaluru', 'royal challengers bangalore', 'rcb', 'bangalore', 'bengaluru'],
+    aliases: ['royal challengers bengaluru', 'royal challengers bangalore', 'rcb'],
     primaryColor: '#C41E3A',
     secondaryColor: '#C5A059',
     avatar: '/avatars/teams/rcb.svg'
@@ -37,7 +37,7 @@ export const TEAMS_REGISTRY = {
     key: 'kkr',
     name: 'Kolkata Knight Riders',
     shortName: 'KKR',
-    aliases: ['kolkata knight riders', 'kkr', 'kolkata'],
+    aliases: ['kolkata knight riders', 'kkr'],
     primaryColor: '#3A225D',
     secondaryColor: '#F2A900',
     avatar: '/avatars/teams/kkr.svg'
@@ -46,7 +46,7 @@ export const TEAMS_REGISTRY = {
     key: 'dc',
     name: 'Delhi Capitals',
     shortName: 'DC',
-    aliases: ['delhi capitals', 'dc', 'delhi', 'delhi daredevils'],
+    aliases: ['delhi capitals', 'dc', 'delhi daredevils'],
     primaryColor: '#17449E',
     secondaryColor: '#E31837',
     avatar: '/avatars/teams/dc.svg'
@@ -55,7 +55,7 @@ export const TEAMS_REGISTRY = {
     key: 'rr',
     name: 'Rajasthan Royals',
     shortName: 'RR',
-    aliases: ['rajasthan royals', 'rr', 'rajasthan'],
+    aliases: ['rajasthan royals', 'rr'],
     primaryColor: '#EB198B',
     secondaryColor: '#0B2B60',
     avatar: '/avatars/teams/rr.svg'
@@ -64,7 +64,7 @@ export const TEAMS_REGISTRY = {
     key: 'srh',
     name: 'Sunrisers Hyderabad',
     shortName: 'SRH',
-    aliases: ['sunrisers hyderabad', 'srh', 'sunrisers', 'hyderabad'],
+    aliases: ['sunrisers hyderabad', 'srh'],
     primaryColor: '#FF5722',
     secondaryColor: '#111111',
     avatar: '/avatars/teams/srh.svg'
@@ -73,7 +73,7 @@ export const TEAMS_REGISTRY = {
     key: 'gt',
     name: 'Gujarat Titans',
     shortName: 'GT',
-    aliases: ['gujarat titans', 'gt', 'gujarat', 'titans'],
+    aliases: ['gujarat titans', 'gt'],
     primaryColor: '#0B1B3D',
     secondaryColor: '#E0B865',
     avatar: '/avatars/teams/gt.svg'
@@ -82,7 +82,7 @@ export const TEAMS_REGISTRY = {
     key: 'lsg',
     name: 'Lucknow Super Giants',
     shortName: 'LSG',
-    aliases: ['lucknow super giants', 'lsg', 'lucknow', 'super giants'],
+    aliases: ['lucknow super giants', 'lsg'],
     primaryColor: '#0055A5',
     secondaryColor: '#FF6E14',
     avatar: '/avatars/teams/lsg.svg'
@@ -91,7 +91,7 @@ export const TEAMS_REGISTRY = {
     key: 'pbks',
     name: 'Punjab Kings',
     shortName: 'PBKS',
-    aliases: ['punjab kings', 'kings xi punjab', 'pbks', 'kxip', 'punjab'],
+    aliases: ['punjab kings', 'kings xi punjab', 'pbks', 'kxip'],
     primaryColor: '#DD1F2D',
     secondaryColor: '#D6A847',
     avatar: '/avatars/teams/pbks.svg'
@@ -351,19 +351,7 @@ export function getTeamConfig(teamName, shortName) {
     }
   }
 
-  // 3. Substring match
-  for (const team of Object.values(TEAMS_REGISTRY)) {
-    if (
-      team.aliases.some((alias) => {
-        const cAlias = clean(alias);
-        return cAlias.length >= 3 && (queryName.includes(cAlias) || cAlias.includes(queryName));
-      })
-    ) {
-      return team;
-    }
-  }
-
-  // 4. Default fallback
+  // 3. Default fallback
   const displayShort = (shortName || teamName || 'CRK')
     .replace(/[^a-zA-Z]/g, '')
     .slice(0, 3)
@@ -387,20 +375,23 @@ export function getTeamConfig(teamName, shortName) {
  * - teamName: string
  * - shortName: string (optional)
  * - size: number in px (default 32)
- * - shape: 'circle' | 'rounded' (default 'circle')
+ * - shape: 'original' | 'circle' | 'rounded' (default 'original')
  * - className: string
  */
 export function TeamAvatar({
   teamName,
   shortName,
   size = 36,
-  shape = 'circle',
+  shape = 'original',
   className = '',
   style = {}
 }) {
   const team = getTeamConfig(teamName, shortName);
   const [imgError, setImgError] = useState(false);
-  const borderRadius = shape === 'circle' ? '50%' : '8px';
+  const isOriginalShape = shape === 'original';
+  const isFallback = team.isDefault || imgError;
+  const borderRadius = shape === 'circle' ? '50%' : shape === 'rounded' ? '8px' : '0';
+  const fallbackCode = size < 32 ? team.shortName.slice(0, 1) : team.shortName;
 
   const isIPL = ['csk', 'mi', 'rcb', 'kkr', 'dc', 'rr', 'srh', 'gt', 'lsg', 'pbks'].includes(team.key);
 
@@ -418,28 +409,37 @@ export function TeamAvatar({
         alignItems: 'center',
         justifyContent: 'center',
         position: 'relative',
-        overflow: 'hidden',
-        background: isIPL ? '#ffffff' : 'transparent',
-        border: isIPL ? '1px solid rgba(0,0,0,0.08)' : 'none',
-        boxShadow: '0 2px 6px rgba(0,0,0,0.1)',
+        overflow: isOriginalShape ? 'visible' : 'hidden',
+        background: isIPL && !isOriginalShape ? '#ffffff' : 'transparent',
+        border: isIPL && !isOriginalShape ? '1px solid rgba(0,0,0,0.08)' : 'none',
+        boxShadow: isOriginalShape ? 'none' : '0 2px 6px rgba(0,0,0,0.1)',
         flexShrink: 0,
         ...style
       }}
     >
       <img
-        src={imgError ? '/avatars/teams/default.svg' : team.avatar}
+        src={isFallback ? '/avatars/teams/default.svg' : team.avatar}
         alt={team.name}
         onError={() => setImgError(true)}
         style={{
           width: '100%',
           height: '100%',
-          objectFit: 'cover',
-          padding: isIPL ? '3px' : '0px',
-          borderRadius,
+          objectFit: 'contain',
+          padding: isIPL && !isOriginalShape ? '3px' : '0px',
+          borderRadius: isOriginalShape ? '0' : borderRadius,
           display: 'block'
         }}
         loading="lazy"
       />
+      {isFallback && (
+        <span
+          className="team-avatar-fallback-code"
+          style={{ fontSize: `${Math.max(8, Math.round(size * 0.25))}px` }}
+          aria-hidden="true"
+        >
+          {fallbackCode}
+        </span>
+      )}
     </div>
   );
 }
