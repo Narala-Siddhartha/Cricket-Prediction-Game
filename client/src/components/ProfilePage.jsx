@@ -16,8 +16,9 @@ import {
 } from 'lucide-react';
 import { api, getErrorMessage } from '../api.js';
 import { AvatarPickerModal, UserAvatar, getAvatarPreset } from './UserAvatar.jsx';
+import { ThemeToggle } from './ThemeToggle.jsx';
 
-export function ProfilePage({ user, onUserUpdated }) {
+export function ProfilePage({ user, onUserUpdated, theme, onThemeToggle }) {
   const [showAvatarPicker, setShowAvatarPicker] = useState(false);
   const [savingAvatar, setSavingAvatar] = useState(false);
 
@@ -130,6 +131,10 @@ export function ProfilePage({ user, onUserUpdated }) {
 
   return (
     <div className="profile-page-layout">
+      <section className="profile-appearance-panel" aria-label="Appearance settings">
+        <ThemeToggle theme={theme} onToggle={onThemeToggle} />
+      </section>
+
       {/* Avatar Picker Modal */}
       {showAvatarPicker && (
         <AvatarPickerModal

@@ -24,6 +24,7 @@ import { UserAvatar } from './components/UserAvatar.jsx';
 import { LeaderboardPage } from './components/LeaderboardPage.jsx';
 import { ProfilePage } from './components/ProfilePage.jsx';
 import { AdminProfileRequests } from './components/AdminProfileRequests.jsx';
+import { ThemeToggle } from './components/ThemeToggle.jsx';
 
 const emptyAuth = { email: '', password: '', name: '' };
 
@@ -50,6 +51,7 @@ function App() {
   const [token, setToken] = useState(localStorage.getItem('cricket_token'));
   const [user, setUser] = useState(null);
   const [loadingMe, setLoadingMe] = useState(Boolean(token));
+  const [theme, setTheme] = useState(() => localStorage.getItem('cricket_theme') === 'dark' ? 'dark' : 'light');
 
   // Page routing: 'contests' | 'leaderboard' | 'profile' | 'admin' | 'profile-requests'
   const [currentPage, setCurrentPage] = useState('contests');
@@ -62,6 +64,11 @@ function App() {
   const [profileRequests, setProfileRequests] = useState([]);
   const [loadingRequests, setLoadingRequests] = useState(false);
   const [requestActionId, setRequestActionId] = useState(null);
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    localStorage.setItem('cricket_theme', theme);
+  }, [theme]);
 
   async function loadMe() {
     if (!token) {
@@ -175,7 +182,13 @@ function App() {
   }
 
   if (!token || !user) {
-    return <AuthScreen onSuccess={handleAuthSuccess} />;
+    return (
+      <AuthScreen
+        onSuccess={handleAuthSuccess}
+        theme={theme}
+        onThemeToggle={() => setTheme((current) => current === 'dark' ? 'light' : 'dark')}
+      />
+    );
   }
 
   if (user.role !== 'admin' && user.status !== 'approved') {
@@ -218,6 +231,8 @@ function App() {
         <ProfilePage
           user={user}
           onUserUpdated={handleUserUpdated}
+          theme={theme}
+          onThemeToggle={() => setTheme((current) => current === 'dark' ? 'light' : 'dark')}
         />
       )}
 
@@ -444,7 +459,7 @@ function Shell({
   );
 }
 
-function AuthScreen({ onSuccess }) {
+function AuthScreen({ onSuccess, theme, onThemeToggle }) {
   const [mode, setMode] = useState('login');
   const [form, setForm] = useState(emptyAuth);
   const [message, setMessage] = useState('');
@@ -480,6 +495,9 @@ function AuthScreen({ onSuccess }) {
           <p>Admins publish contests from live cricket data, players pick winners before the lock time, and the table settles itself when results arrive.</p>
         </div>
         <form className="auth-card" onSubmit={submit}>
+          <div className="auth-theme-setting">
+            <ThemeToggle theme={theme} onToggle={onThemeToggle} />
+          </div>
           <div className="segmented">
             <button type="button" className={mode === 'login' ? 'active' : ''} onClick={() => setMode('login')}>Login</button>
             <button type="button" className={mode === 'register' ? 'active' : ''} onClick={() => setMode('register')}>Register</button>
